@@ -10,12 +10,12 @@ class RequestActionButtons extends GetView<RoomChangeRequestController> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // ── 1. Submit Request Button
+        // ── 1. Review & Confirm Details Button
         SizedBox(
           width: double.infinity,
           height: 48,
           child: ElevatedButton(
-            onPressed: controller.submitRequest,
+            onPressed: () => controller.openReviewConfirmationSheet(context),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF1D4ED8),
               foregroundColor: Colors.white,
@@ -28,8 +28,14 @@ class RequestActionButtons extends GetView<RoomChangeRequestController> {
             child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                Icon(
+                  Icons.rate_review_outlined,
+                  size: 18,
+                  color: Colors.white,
+                ),
+                SizedBox(width: 8),
                 Text(
-                  'Submit Request',
+                  'Review & Confirm Details',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
