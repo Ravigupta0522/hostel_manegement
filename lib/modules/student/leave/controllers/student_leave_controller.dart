@@ -31,14 +31,20 @@ class StudentLeaveController extends GetxController {
   // Recent Requests List
   final RxList<Map<String, dynamic>> recentRequests = <Map<String, dynamic>>[
     {
+      'id': '#REQ-9420',
       'type': 'Medical Leave',
       'ref': 'Ref: #REQ-9420',
       'status': 'Pending Review',
       'dates': '24 Oct - 26 Oct 2026 (3 Days)',
+      'duration': '24 Oct – 26 Oct 2026',
+      'totalDays': '3 Days',
       'submittedDate': 'Submitted 22 Oct',
       'reason':
           'Scheduled wisdom tooth extraction and recovery as per dental clinic prescription uploaded.',
+      'destination': 'Flat 402, Greenfield Heights, Pune, Maharashtra',
+      'guardianContact': 'Rajesh Sharma (Father) • +91 98765 48912',
       'hasDocument': true,
+      'docName': 'CityClinic_Rx_Oct2026.pdf',
       'documentText': '1 Document Attached',
       'icon': Icons.medical_services_outlined,
       'iconColor': AppColors.amberIcon,
@@ -48,13 +54,19 @@ class StudentLeaveController extends GetxController {
       'wardenRemark': null,
     },
     {
+      'id': '#REQ-9382',
       'type': 'Home Visit',
       'ref': 'Ref: #REQ-9382',
       'status': AppStrings.leaveApproved,
       'dates': '12 Oct - 15 Oct 2026 (4 Days)',
+      'duration': '12 Oct – 15 Oct 2026',
+      'totalDays': '4 Days',
       'submittedDate': 'Submitted 08 Oct',
       'reason': 'Visiting parents for family religious function.',
+      'destination': 'House No 12, Civil Lines, Jaipur',
+      'guardianContact': 'David Richardson (Parent) • +91 98765 43210',
       'hasDocument': false,
+      'docName': null,
       'documentText': null,
       'icon': Icons.home_outlined,
       'iconColor': AppColors.badgeGreenText,
@@ -65,23 +77,45 @@ class StudentLeaveController extends GetxController {
           'Parent confirmed via SMS token. Approved by Chief Warden.',
     },
     {
+      'id': '#REQ-9104',
       'type': 'Personal Leave',
       'ref': 'Ref: #REQ-9104',
       'status': 'Completed',
       'dates': '15 Sep - 17 Sep 2026 (3 Days)',
+      'duration': '15 Sep – 17 Sep 2026',
+      'totalDays': '3 Days',
       'submittedDate': 'Gate Verified',
       'reason': 'Academic conference and seminar attendance.',
+      'destination': 'Tech Hub Innovation Campus, Bengaluru',
+      'guardianContact': 'Rajesh Sharma (Father) • +91 98765 48912',
       'hasDocument': false,
+      'docName': null,
       'documentText': null,
       'icon': Icons.flight_takeoff_rounded,
       'iconColor': AppColors.linkBlue,
       'iconBg': AppColors.softBlue,
       'statusColor': AppColors.primaryBlue,
       'statusBg': AppColors.cardLight,
-      'wardenRemark': null,
+      'wardenRemark': 'Gate check-in verified on time.',
       'checkedIn': 'Checked In on 17 Sep, 18:45',
     },
   ].obs;
+
+  void openAllRequests({String initialStatus = 'All'}) {
+    Get.toNamed(
+      AppRoutes.studentAllLeaveRequests,
+      arguments: {'initialStatus': initialStatus},
+    );
+  }
+
+  void openRequestDetail(Map<String, dynamic> req) {
+    final status = req['status']?.toString().toLowerCase() ?? '';
+    if (status == 'approved') {
+      Get.toNamed(AppRoutes.studentApprovedLeave, arguments: req);
+    } else {
+      Get.toNamed(AppRoutes.studentLeaveRequestDetail, arguments: req);
+    }
+  }
 
   void openNewLeaveBottomSheet() {
     Get.toNamed(AppRoutes.studentApplyLeave);

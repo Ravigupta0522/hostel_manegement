@@ -123,38 +123,44 @@ class LeaveRequestActionButtons extends GetView<LeaveRequestDetailController> {
               ),
             ),
 
-            const SizedBox(width: 10),
-
-            // Cancel Request Button
-            Expanded(
-              child: SizedBox(
-                height: 44,
-                child: OutlinedButton.icon(
-                  onPressed: controller.cancelRequest,
-                  icon: const Icon(
-                    Icons.cancel_outlined,
-                    size: 16,
-                    color: Color(0xFFE11D48),
-                  ),
-                  label: Text(
-                    'Cancel Request',
-                    style: AppTextStyles.labelSmall.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFFE11D48),
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    side: const BorderSide(color: Color(0xFFFFE4E6)),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+            // Cancel Request Button (only shown while pending/active)
+            Obx(() {
+              if (!controller.isPending) {
+                return const SizedBox.shrink();
+              }
+              return Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: SizedBox(
+                    height: 44,
+                    child: OutlinedButton.icon(
+                      onPressed: controller.cancelRequest,
+                      icon: const Icon(
+                        Icons.cancel_outlined,
+                        size: 16,
+                        color: Color(0xFFE11D48),
+                      ),
+                      label: Text(
+                        'Cancel Request',
+                        style: AppTextStyles.labelSmall.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFFE11D48),
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        side: const BorderSide(color: Color(0xFFFFE4E6)),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
+              );
+            }),
           ],
         ),
       ],

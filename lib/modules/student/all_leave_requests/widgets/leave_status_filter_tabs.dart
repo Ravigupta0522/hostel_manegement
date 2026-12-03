@@ -48,16 +48,32 @@ class LeaveStatusFilterTabs extends GetView<AllLeaveRequestsController> {
                           ]
                         : null,
                   ),
-                  child: Text(
-                    label,
-                    style: AppTextStyles.labelSmall.copyWith(
-                      color: isSelected
-                          ? AppColors.textWhite
-                          : const Color(0xFF475569),
-                      fontSize: 12,
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (status == 'Request') ...[
+                          Icon(
+                            Icons.assignment_outlined,
+                            size: 13,
+                            color: isSelected
+                                ? AppColors.textWhite
+                                : const Color(0xFF1E40AF),
+                          ),
+                          const SizedBox(width: 5),
+                        ],
+                        Text(
+                          label,
+                          style: AppTextStyles.labelSmall.copyWith(
+                            color: isSelected
+                                ? AppColors.textWhite
+                                : const Color(0xFF475569),
+                            fontSize: 12,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
                 ),
               ),
             );

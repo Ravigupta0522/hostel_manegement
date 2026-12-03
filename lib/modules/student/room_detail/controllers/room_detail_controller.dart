@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../routes/app_routes.dart';
 import '../../available_rooms/controllers/available_rooms_controller.dart';
-import '../../request_confirmation/bindings/request_confirmation_binding.dart';
-import '../../request_confirmation/views/request_confirmation_view.dart';
-import '../../room_change_request/bindings/room_change_request_binding.dart';
-import '../../room_change_request/views/room_change_request_view.dart';
 
 class RoomDetailController extends GetxController {
   final RxMap<String, dynamic> room = <String, dynamic>{}.obs;
@@ -85,20 +82,16 @@ class RoomDetailController extends GetxController {
     toggleSelectRoom();
     final data = Map<String, dynamic>.from(room);
     data['bedOpen'] = selectedBedSlot.value;
-    Get.to(
-      () => const RoomChangeRequestView(),
-      binding: RoomChangeRequestBinding(),
+    Get.toNamed(
+      AppRoutes.studentRoomChangeRequest,
       arguments: data,
-      transition: Transition.rightToLeft,
-      duration: const Duration(milliseconds: 300),
     );
   }
 
   void submitRoomRequest() {
     toggleSelectRoom();
-    Get.to(
-      () => const RequestConfirmationView(),
-      binding: RequestConfirmationBinding(),
+    Get.toNamed(
+      AppRoutes.studentRequestConfirmation,
       arguments: {
         'ticketId': '#RCR-2024-0982',
         'currentRoom': 'Room #204 (Bed B2)',
@@ -109,8 +102,6 @@ class RoomDetailController extends GetxController {
             room['location'] ?? 'Block B • Third Floor Garden Wing',
         'statedReason': 'Medical / Quiet Study Environment',
       },
-      transition: Transition.rightToLeft,
-      duration: const Duration(milliseconds: 300),
     );
   }
 }

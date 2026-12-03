@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../routes/app_routes.dart';
 import '../controllers/student_dashboard_controller.dart';
 
 class StudentDashboardTopBar extends GetView<StudentDashboardController>
@@ -196,7 +197,7 @@ class StudentDashboardTopBar extends GetView<StudentDashboardController>
                   buttonColor: AppColors.portalNavy,
                   onConfirm: () {
                     Get.back();
-                    Get.offAllNamed('/role-selection');
+                    Get.offAllNamed(AppRoutes.roleSelection);
                   },
                 );
               },

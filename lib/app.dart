@@ -9,6 +9,12 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    for (final page in AppPages.pages) {
+      if (Get.routeTree.matchRoute(page.name).route == null) {
+        Get.addPage(page);
+      }
+    }
+
     return GetMaterialApp(
       title: 'HostelFlow',
       debugShowCheckedModeBanner: false,

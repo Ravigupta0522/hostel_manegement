@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../routes/app_routes.dart';
 
 class RoomTopBar extends StatelessWidget implements PreferredSizeWidget {
   final bool isDesktop;
@@ -34,7 +35,7 @@ class RoomTopBar extends StatelessWidget implements PreferredSizeWidget {
                   if (Navigator.of(context).canPop()) {
                     Get.back();
                   } else {
-                    Get.offAllNamed('/student/dashboard');
+                    Get.offAllNamed(AppRoutes.studentDashboard);
                   }
                 },
                 icon: const Icon(

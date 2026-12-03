@@ -107,6 +107,7 @@ class StudentOverviewMetrics extends GetView<StudentDashboardController> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                onTap: () => Get.toNamed(AppRoutes.studentAttendance),
               ),
             ),
           ],

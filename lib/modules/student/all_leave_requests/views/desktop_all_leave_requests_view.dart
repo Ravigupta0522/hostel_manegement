@@ -41,7 +41,8 @@ class DesktopAllLeaveRequestsView extends GetView<AllLeaveRequestsController> {
                         const Expanded(child: LeaveSearchBar()),
                         const SizedBox(width: 16),
                         ElevatedButton.icon(
-                          onPressed: () => Get.toNamed(AppRoutes.studentApplyLeave),
+                          onPressed: () =>
+                              Get.toNamed(AppRoutes.studentApplyLeave),
                           icon: const Icon(Icons.add_rounded, size: 18),
                           label: Text(
                             AppStrings.applyForNewLeave,
@@ -118,7 +119,10 @@ class DesktopAllLeaveRequestsView extends GetView<AllLeaveRequestsController> {
                     itemCount: list.length,
                     itemBuilder: (context, index) {
                       final item = list[index];
-                      return LeaveRequestCardItem(request: item);
+                      return LeaveRequestCardItem(
+                        request: item,
+                        showFullDetails: controller.isRequestDetailsMode,
+                      );
                     },
                   );
                 }),

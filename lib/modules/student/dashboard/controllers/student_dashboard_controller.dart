@@ -386,11 +386,11 @@ class StudentDashboardController extends GetxController {
   }
 
   void showHostelRulesDialog() {
-    Get.toNamed('/student/rules');
+    Get.toNamed(AppRoutes.studentRules);
   }
 
 
   void showSettingsDialog() {
-    Get.toNamed('/student/settings');
+    Get.toNamed(AppRoutes.studentSettings);
   }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../routes/app_routes.dart';
+import '../../all_leave_requests/controllers/all_leave_requests_controller.dart';
+import '../../dashboard/controllers/student_dashboard_controller.dart';
 import '../../leave/controllers/student_leave_controller.dart';
 import '../widgets/leave_review_confirmation_sheet.dart';
 
@@ -183,67 +185,74 @@ class ApplyLeaveController extends GetxController {
   }
 
   void confirmAndFinalSubmit() {
+    final newRef =
+        '#LV-2026-${DateTime.now().millisecondsSinceEpoch.toString().substring(9)}';
+    final newReq = <String, dynamic>{
+      'id': newRef,
+      'type': selectedLeaveType.value,
+      'ref': newRef,
+      'status': 'Pending Review',
+      'dates': '$formattedStartDate - $formattedEndDate ($durationInDays Days)',
+      'duration': '$formattedStartDate – $formattedEndDate',
+      'totalDays': '$durationInDays Days',
+      'submittedDate': 'Submitted Today',
+      'reason': reasonController.text.trim(),
+      'hasDocument': isDocUploaded.value,
+      'docName': isDocUploaded.value ? uploadedFileName.value : null,
+      'docSize': isDocUploaded.value
+          ? '${uploadedFileSize.value} • Uploaded Now'
+          : null,
+      'documentText': isDocUploaded.value ? '1 Document Attached' : null,
+      'destination': destinationController.text.trim().isNotEmpty
+          ? destinationController.text.trim()
+          : 'Registered Permanent Address',
+      'guardianContact':
+          '${parentNameController.text.trim()} (${parentRelation.value}) • ${guardianContactController.text.trim()}',
+      'icon': selectedLeaveType.value == 'Medical Leave'
+          ? Icons.medical_services_outlined
+          : selectedLeaveType.value == 'Home Visit'
+              ? Icons.home_outlined
+              : Icons.flight_takeoff_rounded,
+      'iconColor': AppColors.amberIcon,
+      'iconBg': AppColors.softAmber,
+      'statusColor': AppColors.leaveReviewText,
+      'statusBg': AppColors.leaveReviewBg,
+      'wardenRemark': null,
+    };
+
     // Add new petition to StudentLeaveController if registered
     if (Get.isRegistered<StudentLeaveController>()) {
       final leaveCtrl = Get.find<StudentLeaveController>();
-      final newRef =
-          '#LV-2026-${DateTime.now().millisecondsSinceEpoch.toString().substring(9)}';
-      final newReq = {
-        'id': newRef,
-        'type': selectedLeaveType.value,
-        'ref': newRef,
-        'status': 'Pending Review',
-        'dates':
-            '$formattedStartDate - $formattedEndDate ($durationInDays Days)',
-        'duration': '$formattedStartDate – $formattedEndDate',
-        'totalDays': '$durationInDays Days',
-        'submittedDate': 'Submitted Today',
-        'reason': reasonController.text.trim(),
-        'hasDocument': isDocUploaded.value,
-        'docName': isDocUploaded.value ? uploadedFileName.value : null,
-        'documentText': isDocUploaded.value ? '1 Document Attached' : null,
-        'destination': destinationController.text.trim().isNotEmpty
-            ? destinationController.text.trim()
-            : 'Registered Permanent Address',
-        'guardianContact':
-            '${parentNameController.text.trim()} (${parentRelation.value}) - ${guardianContactController.text.trim()}',
-        'icon': selectedLeaveType.value == 'Medical Leave'
-            ? Icons.medical_services_outlined
-            : selectedLeaveType.value == 'Home Visit'
-                ? Icons.home_outlined
-                : Icons.flight_takeoff_rounded,
-        'iconColor': AppColors.amberIcon,
-        'iconBg': AppColors.softAmber,
-        'statusColor': AppColors.leaveReviewText,
-        'statusBg': AppColors.leaveReviewBg,
-        'wardenRemark': null,
-      };
-
       leaveCtrl.recentRequests.insert(0, newReq);
       leaveCtrl.totalPetitions.value++;
       leaveCtrl.pendingPetitions.value++;
     }
 
-    Get.back(); // Return from Apply Leave form back to Leave Management screen
+    // Also sync into AllLeaveRequestsController if already registered
+    if (Get.isRegistered<AllLeaveRequestsController>()) {
+      final allCtrl = Get.find<AllLeaveRequestsController>();
+      allCtrl.allRequests.insert(0, Map<String, dynamic>.from(newReq));
+    }
+
+    // Update StudentDashboardController pending count if registered
+    if (Get.isRegistered<StudentDashboardController>()) {
+      final dashCtrl = Get.find<StudentDashboardController>();
+      final currentPending = Get.isRegistered<StudentLeaveController>()
+          ? Get.find<StudentLeaveController>().pendingPetitions.value
+          : 1;
+      dashCtrl.leaveRequestsCount.value = '$currentPending Pending';
+    }
+
+    // Replace Apply Leave screen with the Pending Leave Request Detail screen
+    Get.offNamed(AppRoutes.studentLeaveRequestDetail, arguments: newReq);
 
     Get.snackbar(
-      'Leave Petition Submitted',
-      'Your request for $formattedStartDate – $formattedEndDate has been sent to Warden Office.',
+      'Leave Petition Submitted ($newRef)',
+      'Your request for $formattedStartDate – $formattedEndDate is now Pending Review.',
       snackPosition: SnackPosition.BOTTOM,
       backgroundColor: AppColors.textGreenDark,
       colorText: AppColors.textWhite,
-      duration: const Duration(seconds: 6),
-      mainButton: TextButton(
-        onPressed: () => Get.toNamed(AppRoutes.studentApprovedLeave),
-        child: const Text(
-          'VIEW PASS',
-          style: TextStyle(
-            color: Color(0xFF86EFAC),
-            fontWeight: FontWeight.w800,
-            fontSize: 12,
-          ),
-        ),
-      ),
+      duration: const Duration(seconds: 4),
       margin: const EdgeInsets.all(16),
       borderRadius: 12,
       icon: const Icon(Icons.check_circle_rounded, color: AppColors.textWhite),
