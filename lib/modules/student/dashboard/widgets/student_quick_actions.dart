@@ -52,15 +52,7 @@ class StudentQuickActions extends GetView<StudentDashboardController> {
             _buildActionButton(
               label: 'Attendance',
               icon: Icons.fact_check_outlined,
-              onTap: () {
-                Get.snackbar(
-                  'Attendance Record',
-                  '87% Compliant (22 Present, 2 Absent, 1 Leave)',
-                  backgroundColor: const Color(0xFFDCFCE7),
-                  colorText: const Color(0xFF166534),
-                  snackPosition: SnackPosition.TOP,
-                );
-              },
+              onTap: () => Get.toNamed(AppRoutes.studentAttendance),
             ),
           ],
         ),

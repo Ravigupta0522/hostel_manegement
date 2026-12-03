@@ -54,6 +54,8 @@ import '../modules/student/approved_leave/views/approved_leave_view.dart';
 import '../modules/student/approved_leave/bindings/approved_leave_binding.dart';
 import '../modules/student/leave_request_detail/views/leave_request_detail_view.dart';
 import '../modules/student/leave_request_detail/bindings/leave_request_detail_binding.dart';
+import '../modules/student/attendance/views/student_attendance_view.dart';
+import '../modules/student/attendance/bindings/student_attendance_binding.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -187,6 +189,13 @@ class AppPages {
       name: AppRoutes.studentRequestConfirmation,
       page: () => const RequestConfirmationView(),
       binding: RequestConfirmationBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentAttendance,
+      page: () => const StudentAttendanceView(),
+      binding: StudentAttendanceBinding(),
       transition: Transition.rightToLeft,
       transitionDuration: const Duration(milliseconds: 300),
     ),

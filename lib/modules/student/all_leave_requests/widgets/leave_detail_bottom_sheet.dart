@@ -102,7 +102,8 @@ class LeaveDetailBottomSheet extends StatelessWidget {
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: badgeBg,
                   borderRadius: BorderRadius.circular(100),
@@ -369,7 +370,8 @@ class LeaveDetailBottomSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 8),
                       decoration: BoxDecoration(
                         color: const Color(0xFFF1F5F9),
                         borderRadius: BorderRadius.circular(8),
@@ -417,11 +419,15 @@ class LeaveDetailBottomSheet extends StatelessWidget {
             height: 44,
             child: ElevatedButton(
               onPressed: () {
+                Get.back();
                 if (isApproved) {
-                  Get.back();
-                  Get.toNamed(AppRoutes.studentApprovedLeave, arguments: request);
+                  Get.toNamed(AppRoutes.studentApprovedLeave,
+                      arguments: request);
                 } else {
-                  Get.back();
+                  Get.toNamed(
+                    AppRoutes.studentLeaveRequestDetail,
+                    arguments: request,
+                  );
                 }
               },
               style: ElevatedButton.styleFrom(
@@ -431,7 +437,9 @@ class LeaveDetailBottomSheet extends StatelessWidget {
                 elevation: 0,
               ),
               child: Text(
-                isApproved ? 'View Approved Gate Pass (QR)' : 'Close',
+                isApproved
+                    ? 'View Approved Gate Pass (QR)'
+                    : 'Open Full Request Details',
                 style: AppTextStyles.labelLarge.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,

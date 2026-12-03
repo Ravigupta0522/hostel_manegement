@@ -68,6 +68,7 @@ class LeaveBalanceStatusGrid extends GetView<StudentLeaveController> {
                   count: '${controller.totalPetitions.value}',
                   countColor: AppColors.textDarkNavy,
                   caption: AppStrings.leaveLogged,
+                  onTap: () => controller.openAllRequests(initialStatus: 'All'),
                 ),
               ),
             ),
@@ -86,6 +87,8 @@ class LeaveBalanceStatusGrid extends GetView<StudentLeaveController> {
                   count: '${controller.pendingPetitions.value}',
                   countColor: AppColors.amberIcon,
                   caption: AppStrings.leaveAwaitingWarden,
+                  onTap: () =>
+                      controller.openAllRequests(initialStatus: 'Pending'),
                 ),
               ),
             ),
@@ -109,6 +112,8 @@ class LeaveBalanceStatusGrid extends GetView<StudentLeaveController> {
                   count: '${controller.approvedPetitions.value}',
                   countColor: AppColors.liveGreen,
                   caption: AppStrings.leaveReadyToUse,
+                  onTap: () =>
+                      controller.openAllRequests(initialStatus: 'Approved'),
                 ),
               ),
             ),
@@ -127,6 +132,8 @@ class LeaveBalanceStatusGrid extends GetView<StudentLeaveController> {
                   count: '${controller.rejectedPetitions.value}',
                   countColor: AppColors.error,
                   caption: AppStrings.leaveParentDenied,
+                  onTap: () =>
+                      controller.openAllRequests(initialStatus: 'Rejected'),
                 ),
               ),
             ),
@@ -142,66 +149,79 @@ class LeaveBalanceStatusGrid extends GetView<StudentLeaveController> {
     required String count,
     required Color countColor,
     required String caption,
+    required VoidCallback onTap,
   }) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.backgroundWhite,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.borderLight),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x05000000),
-            blurRadius: 8,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                title,
-                style: AppTextStyles.labelSmall.copyWith(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textSlate,
-                ),
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppColors.backgroundWhite,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.borderLight),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x05000000),
+                blurRadius: 8,
+                offset: Offset(0, 2),
               ),
-              trailing,
             ],
           ),
-          const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                count,
-                style: AppTextStyles.titleMedium.copyWith(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w900,
-                  color: countColor,
-                ),
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  caption,
-                  style: AppTextStyles.bodySmall.copyWith(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textSlate,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    title,
+                    style: AppTextStyles.labelSmall.copyWith(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSlate,
+                    ),
                   ),
-                  overflow: TextOverflow.ellipsis,
-                ),
+                  trailing,
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    count,
+                    style: AppTextStyles.titleMedium.copyWith(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: countColor,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      caption,
+                      style: AppTextStyles.bodySmall.copyWith(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textSlate,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 10,
+                    color: AppColors.textMuted,
+                  ),
+                ],
               ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }

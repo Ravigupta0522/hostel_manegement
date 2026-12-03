@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../controllers/leave_request_detail_controller.dart';
 import '../widgets/attached_medical_records_card.dart';
 import '../widgets/automatic_turnstile_card.dart';
+import '../widgets/leave_petition_details_card.dart';
 import '../widgets/leave_request_action_buttons.dart';
 import '../widgets/leave_request_status_card.dart';
 import '../widgets/leave_request_top_bar.dart';
@@ -37,6 +38,8 @@ class DesktopLeaveRequestDetailView
                       child: Column(
                         children: [
                           LeaveRequestStatusCard(),
+                          SizedBox(height: 20),
+                          LeavePetitionDetailsCard(),
                           SizedBox(height: 20),
                           AutomaticTurnstileCard(),
                           SizedBox(height: 20),

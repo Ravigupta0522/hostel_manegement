@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../request_confirmation/bindings/request_confirmation_binding.dart';
-import '../../request_confirmation/views/request_confirmation_view.dart';
+import '../../../../routes/app_routes.dart';
 import '../widgets/room_change_review_confirmation_sheet.dart';
 
 class RoomChangeRequestController extends GetxController {
@@ -311,10 +310,9 @@ class RoomChangeRequestController extends GetxController {
     final randomId = (1000 + DateTime.now().millisecond % 9000).toString();
     final generatedTicketId = '#RCR-2026-$randomId';
 
-    // Navigate to Request Confirmation (Success screen)
-    Get.off(
-      () => const RequestConfirmationView(),
-      binding: RequestConfirmationBinding(),
+    // Navigate to Request Confirmation (Success screen) via AppRoutes + AppPages
+    Get.offNamed(
+      AppRoutes.studentRequestConfirmation,
       arguments: {
         'ticketId': generatedTicketId,
         'currentRoom': currentRoom.value,
@@ -325,8 +323,6 @@ class RoomChangeRequestController extends GetxController {
         'explanation': explanationController.text.trim(),
         'filesCount': uploadedFiles.length,
       },
-      transition: Transition.fadeIn,
-      duration: const Duration(milliseconds: 350),
     );
 
     // Show celebration snackbar

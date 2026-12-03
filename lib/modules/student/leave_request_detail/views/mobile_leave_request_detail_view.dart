@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../controllers/leave_request_detail_controller.dart';
 import '../widgets/attached_medical_records_card.dart';
 import '../widgets/automatic_turnstile_card.dart';
+import '../widgets/leave_petition_details_card.dart';
 import '../widgets/leave_request_action_buttons.dart';
 import '../widgets/leave_request_status_card.dart';
 import '../widgets/leave_request_top_bar.dart';
@@ -29,6 +30,10 @@ class MobileLeaveRequestDetailView
             children: [
               // 1. Request ID, Category, Under Review Status & Travel Window
               LeaveRequestStatusCard(),
+              SizedBox(height: 16),
+
+              // 1.5. Full Pending / Petition Summary Details (Reason, Destination, Guardian)
+              LeavePetitionDetailsCard(),
               SizedBox(height: 16),
 
               // 2. Approval Timeline (4 Stages)

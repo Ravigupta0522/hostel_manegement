@@ -4,12 +4,16 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import 'package:get/get.dart';
 import '../../../../routes/app_routes.dart';
-import 'leave_detail_bottom_sheet.dart';
 
 class LeaveRequestCardItem extends StatelessWidget {
   final Map<String, dynamic> request;
+  final bool showFullDetails;
 
-  const LeaveRequestCardItem({super.key, required this.request});
+  const LeaveRequestCardItem({
+    super.key,
+    required this.request,
+    this.showFullDetails = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -84,147 +88,386 @@ class LeaveRequestCardItem extends StatelessWidget {
       );
     }
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      decoration: BoxDecoration(
-        color: AppColors.backgroundWhite,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // ── Row 1: Icon, ID, Title & Status Badge
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: iconBg,
-                  borderRadius: BorderRadius.circular(10),
+    final isPending = status.toString().toLowerCase().contains('pending') ||
+        status.toString().toLowerCase().contains('review');
+
+    void openDetail() {
+      if (isApproved) {
+        Get.toNamed(AppRoutes.studentApprovedLeave, arguments: request);
+      } else {
+        Get.toNamed(AppRoutes.studentLeaveRequestDetail, arguments: request);
+      }
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: openDetail,
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.backgroundWhite,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFFE2E8F0)),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF0F172A).withValues(alpha: 0.04),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
                 ),
-                child: Center(
-                  child: Icon(
-                    typeIcon,
-                    size: 19,
-                    color: iconColor,
+              ],
+            ),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ── Row 1: Icon, ID, Title & Status Badge
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: iconBg,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          typeIcon,
+                          size: 19,
+                          color: iconColor,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            id,
+                            style: AppTextStyles.labelSmall.copyWith(
+                              color: const Color(0xFF64748B),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.3,
+                            ),
+                          ),
+                          const SizedBox(height: 1),
+                          Text(
+                            type,
+                            style: AppTextStyles.titleSmall.copyWith(
+                              color: AppColors.textDarkNavy,
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: badgeBg,
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          statusIcon,
+                          const SizedBox(width: 5),
+                          Text(
+                            status,
+                            style: AppTextStyles.labelSmall.copyWith(
+                              color: badgeColor,
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+
+                // ── Row 2: Duration Box
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            AppStrings.durationLabel,
+                            style: AppTextStyles.labelSmall.copyWith(
+                              color: const Color(0xFF64748B),
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            duration,
+                            style: AppTextStyles.bodySmall.copyWith(
+                              color: AppColors.textDarkNavy,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            AppStrings.totalDaysLabel,
+                            style: AppTextStyles.labelSmall.copyWith(
+                              color: const Color(0xFF64748B),
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            totalDays,
+                            style: AppTextStyles.bodySmall.copyWith(
+                              color: AppColors.textDarkNavy,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+
+                const SizedBox(height: 10),
+
+                // ── Row 3: Reason Preview
+                Text(
+                  AppStrings.reasonPreviewLabel,
+                  style: AppTextStyles.labelSmall.copyWith(
+                    color: const Color(0xFF64748B),
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  reason,
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: const Color(0xFF475569),
+                    fontSize: 12,
+                    height: 1.4,
+                  ),
+                  maxLines: showFullDetails ? null : 2,
+                  overflow:
+                      showFullDetails ? TextOverflow.visible : TextOverflow.ellipsis,
+                ),
+
+                // ── Expanded Request Details (shown when 'Request' tab is active)
+                if (showFullDetails) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF8FAFC),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildDetailLine(
+                          Icons.location_on_outlined,
+                          'Destination',
+                          request['destination']?.toString() ?? 'Not specified',
+                        ),
+                        const SizedBox(height: 6),
+                        _buildDetailLine(
+                          Icons.phone_outlined,
+                          'Guardian',
+                          request['guardianContact']?.toString() ??
+                              'Not specified',
+                        ),
+                        if (request['hasDocument'] == true &&
+                            request['docName'] != null) ...[
+                          const SizedBox(height: 6),
+                          _buildDetailLine(
+                            Icons.attach_file_rounded,
+                            'Attachment',
+                            request['docName'].toString(),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+
+                // ── Row 4: Optional Remarks / Rejection Note
+                if (wardenRemark != null) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFEFF6FF),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: const Color(0xFFBFDBFE)),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.only(top: 1.5),
+                          child: Icon(
+                            Icons.verified_user_rounded,
+                            size: 14,
+                            color: Color(0xFF2563EB),
+                          ),
+                        ),
+                        const SizedBox(width: 7),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                AppStrings.wardenRemarkLabel,
+                                style: AppTextStyles.labelSmall.copyWith(
+                                  color: const Color(0xFF1D4ED8),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 1),
+                              Text(
+                                wardenRemark,
+                                style: AppTextStyles.bodySmall.copyWith(
+                                  color: const Color(0xFF475569),
+                                  fontSize: 11.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+
+                if (rejectionNote != null) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF1F2),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: const Color(0xFFFFE4E6)),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.only(top: 1.5),
+                          child: Icon(
+                            Icons.info_outline_rounded,
+                            size: 14,
+                            color: Color(0xFFDC2626),
+                          ),
+                        ),
+                        const SizedBox(width: 7),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                AppStrings.rejectionNoteLabel,
+                                style: AppTextStyles.labelSmall.copyWith(
+                                  color: const Color(0xFFB91C1C),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 1),
+                              Text(
+                                rejectionNote,
+                                style: AppTextStyles.bodySmall.copyWith(
+                                  color: const Color(0xFF475569),
+                                  fontSize: 11.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+
+                const SizedBox(height: 12),
+
+                // ── Row 5: Submitted Date & View Details Link
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      id,
+                      submittedDate,
                       style: AppTextStyles.labelSmall.copyWith(
-                        color: const Color(0xFF64748B),
+                        color: const Color(0xFF94A3B8),
                         fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.3,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      type,
-                      style: AppTextStyles.titleSmall.copyWith(
-                        color: AppColors.textDarkNavy,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: badgeBg,
-                  borderRadius: BorderRadius.circular(100),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    statusIcon,
-                    const SizedBox(width: 5),
-                    Text(
-                      status,
-                      style: AppTextStyles.labelSmall.copyWith(
-                        color: badgeColor,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 12),
-
-          // ── Row 2: Duration Box
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      AppStrings.durationLabel,
-                      style: AppTextStyles.labelSmall.copyWith(
-                        color: const Color(0xFF64748B),
-                        fontSize: 10.5,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      duration,
-                      style: AppTextStyles.bodySmall.copyWith(
-                        color: AppColors.textDarkNavy,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      AppStrings.totalDaysLabel,
-                      style: AppTextStyles.labelSmall.copyWith(
-                        color: const Color(0xFF64748B),
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      totalDays,
-                      style: AppTextStyles.bodySmall.copyWith(
-                        color: AppColors.textDarkNavy,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
+                    InkWell(
+                      onTap: openDetail,
+                      borderRadius: BorderRadius.circular(6),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 2, horizontal: 4),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              isApproved
+                                  ? 'View Gate Pass (QR)'
+                                  : showFullDetails
+                                      ? 'Open Request Details'
+                                      : isPending
+                                          ? 'View Pending Details'
+                                          : AppStrings.viewDetailsAction,
+                              style: AppTextStyles.labelSmall.copyWith(
+                                color: const Color(0xFF1E40AF),
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            const Icon(
+                              Icons.arrow_forward_rounded,
+                              size: 13,
+                              color: Color(0xFF1E40AF),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -232,183 +475,36 @@ class LeaveRequestCardItem extends StatelessWidget {
               ],
             ),
           ),
-
-          const SizedBox(height: 10),
-
-          // ── Row 3: Reason Preview
-          Text(
-            AppStrings.reasonPreviewLabel,
-            style: AppTextStyles.labelSmall.copyWith(
-              color: const Color(0xFF64748B),
-              fontSize: 10.5,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            reason,
-            style: AppTextStyles.bodySmall.copyWith(
-              color: const Color(0xFF475569),
-              fontSize: 12,
-              height: 1.4,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-
-          // ── Row 4: Optional Remarks / Rejection Note
-          if (wardenRemark != null) ...[
-            const SizedBox(height: 10),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFBFDBFE)),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.only(top: 1.5),
-                    child: Icon(
-                      Icons.verified_user_rounded,
-                      size: 14,
-                      color: Color(0xFF2563EB),
-                    ),
-                  ),
-                  const SizedBox(width: 7),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppStrings.wardenRemarkLabel,
-                          style: AppTextStyles.labelSmall.copyWith(
-                            color: const Color(0xFF1D4ED8),
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 1),
-                        Text(
-                          wardenRemark,
-                          style: AppTextStyles.bodySmall.copyWith(
-                            color: const Color(0xFF475569),
-                            fontSize: 11.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-
-          if (rejectionNote != null) ...[
-            const SizedBox(height: 10),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFF1F2),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFFFE4E6)),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.only(top: 1.5),
-                    child: Icon(
-                      Icons.info_outline_rounded,
-                      size: 14,
-                      color: Color(0xFFDC2626),
-                    ),
-                  ),
-                  const SizedBox(width: 7),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppStrings.rejectionNoteLabel,
-                          style: AppTextStyles.labelSmall.copyWith(
-                            color: const Color(0xFFB91C1C),
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 1),
-                        Text(
-                          rejectionNote,
-                          style: AppTextStyles.bodySmall.copyWith(
-                            color: const Color(0xFF475569),
-                            fontSize: 11.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-
-          const SizedBox(height: 12),
-
-          // ── Row 5: Submitted Date & View Details Link
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                submittedDate,
-                style: AppTextStyles.labelSmall.copyWith(
-                  color: const Color(0xFF94A3B8),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              InkWell(
-                onTap: () {
-                  if (status.toString().toLowerCase().contains('approved')) {
-                    Get.toNamed(AppRoutes.studentApprovedLeave, arguments: request);
-                  } else {
-                    LeaveDetailBottomSheet.show(context, request);
-                  }
-                },
-                borderRadius: BorderRadius.circular(6),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        status.toString().toLowerCase().contains('approved')
-                            ? 'View Gate Pass (QR)'
-                            : AppStrings.viewDetailsAction,
-                        style: AppTextStyles.labelSmall.copyWith(
-                          color: const Color(0xFF1E40AF),
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(width: 3),
-                      const Icon(
-                        Icons.arrow_forward_rounded,
-                        size: 13,
-                        color: Color(0xFF1E40AF),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
+    );
+  }
+
+  Widget _buildDetailLine(IconData icon, String label, String value) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 13, color: const Color(0xFF1E40AF)),
+        const SizedBox(width: 6),
+        Text(
+          '$label: ',
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF64748B),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF0F172A),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

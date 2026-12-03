@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../routes/app_routes.dart';
 import 'settings_tile_components.dart';
 
 class SettingsHostelInfoSection extends StatelessWidget {
@@ -21,7 +22,7 @@ class SettingsHostelInfoSection extends StatelessWidget {
               title: 'Hostel Rules',
               subtitle: 'Curfew, conduct, mess & study lounge',
               trailing: const SettingsArrow(),
-              onTap: () => Get.toNamed('/student/rules'),
+              onTap: () => Get.toNamed(AppRoutes.studentRules),
             ),
             const SettingsDivider(),
             SettingsTile(
@@ -31,7 +32,7 @@ class SettingsHostelInfoSection extends StatelessWidget {
               title: 'Facilities',
               subtitle: 'Wi-Fi 60mb, gym, laundry, study lounge',
               trailing: const SettingsArrow(),
-              onTap: () {},
+              onTap: () => Get.toNamed(AppRoutes.studentAmenities),
             ),
             const SettingsDivider(),
             SettingsTile(
@@ -41,7 +42,7 @@ class SettingsHostelInfoSection extends StatelessWidget {
               title: 'Warden Details',
               subtitle: 'Vikram Sharma • +91-9930-XXXXXX',
               trailing: const SettingsArrow(),
-              onTap: () {},
+              onTap: () => Get.toNamed(AppRoutes.studentWardenContact),
             ),
           ],
         ),

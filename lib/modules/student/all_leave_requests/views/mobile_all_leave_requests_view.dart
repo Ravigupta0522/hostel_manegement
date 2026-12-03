@@ -107,7 +107,10 @@ class MobileAllLeaveRequestsView extends GetView<AllLeaveRequestsController> {
                   itemCount: list.length,
                   itemBuilder: (context, index) {
                     final item = list[index];
-                    return LeaveRequestCardItem(request: item);
+                    return LeaveRequestCardItem(
+                      request: item,
+                      showFullDetails: controller.isRequestDetailsMode,
+                    );
                   },
                 );
               }),

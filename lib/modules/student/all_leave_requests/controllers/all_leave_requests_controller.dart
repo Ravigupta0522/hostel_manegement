@@ -6,7 +6,7 @@ class AllLeaveRequestsController extends GetxController {
   final TextEditingController searchController = TextEditingController();
   final RxString searchQuery = ''.obs;
 
-  // Status Filter: 'All', 'Pending', 'Approved', 'Rejected'
+  // Status Filter: 'All', 'Pending', 'Approved', 'Rejected', 'Request'
   final RxString selectedStatus = 'All'.obs;
 
   // Type Filter: 'Any', 'Medical', 'Home Visit', 'Personal', 'Emergency'
@@ -17,7 +17,10 @@ class AllLeaveRequestsController extends GetxController {
     'Pending',
     'Approved',
     'Rejected',
+    'Request',
   ];
+
+  bool get isRequestDetailsMode => selectedStatus.value == 'Request';
 
   final List<String> typeFilters = const [
     'Any',
@@ -103,6 +106,14 @@ class AllLeaveRequestsController extends GetxController {
       searchQuery.value = searchController.text.trim();
     });
 
+    // Apply initial status filter if passed via navigation arguments (e.g. 'Pending')
+    if (Get.arguments is Map && Get.arguments['initialStatus'] != null) {
+      final initial = Get.arguments['initialStatus'].toString();
+      if (statusTabs.contains(initial)) {
+        selectedStatus.value = initial;
+      }
+    }
+
     // Check if StudentLeaveController has freshly submitted leave items
     _syncFreshLeaves();
   }
@@ -111,23 +122,30 @@ class AllLeaveRequestsController extends GetxController {
     if (Get.isRegistered<StudentLeaveController>()) {
       final leaveCtrl = Get.find<StudentLeaveController>();
       for (final req in leaveCtrl.recentRequests) {
-        final ref = req['ref']?.toString().replaceAll('Ref: ', '') ?? '';
+        final ref =
+            (req['id'] ?? req['ref'] ?? '').toString().replaceAll('Ref: ', '');
         final exists = allRequests.any((e) => e['id'] == ref);
         if (!exists && ref.isNotEmpty) {
           allRequests.insert(0, {
             'id': ref,
+            'ref': req['ref'] ?? ref,
             'type': req['type'] ?? 'Personal Leave',
             'status': req['status'] ?? 'Pending Review',
-            'duration': req['dates'] ?? 'Upcoming Dates',
-            'totalDays': '3 Days',
+            'duration': req['duration'] ?? req['dates'] ?? 'Upcoming Dates',
+            'dates': req['dates'] ?? req['duration'] ?? 'Upcoming Dates',
+            'totalDays': req['totalDays'] ?? '3 Days',
             'reason': req['reason'] ?? '',
             'submittedDate': req['submittedDate'] ?? 'Submitted Today',
             'wardenRemark': req['wardenRemark'],
-            'rejectionNote': null,
+            'rejectionNote': req['rejectionNote'],
+            'checkedIn': req['checkedIn'],
             'hasDocument': req['hasDocument'] ?? false,
-            'docName': req['hasDocument'] == true ? 'Supporting_Document.pdf' : null,
-            'destination': 'Registered Permanent Address',
-            'guardianContact': '+91 98765 43210 (Guardian)',
+            'docName': req['docName'] ??
+                (req['hasDocument'] == true ? 'Supporting_Document.pdf' : null),
+            'docSize': req['docSize'],
+            'destination': req['destination'] ?? 'Registered Permanent Address',
+            'guardianContact':
+                req['guardianContact'] ?? '+91 98765 43210 (Guardian)',
           });
         }
       }
@@ -163,6 +181,7 @@ class AllLeaveRequestsController extends GetxController {
         return approvedCount;
       case 'Rejected':
         return rejectedCount;
+      case 'Request':
       case 'All':
       default:
         return totalCount;
@@ -172,8 +191,8 @@ class AllLeaveRequestsController extends GetxController {
   // Filtered requests list
   List<Map<String, dynamic>> get filteredRequests {
     return allRequests.where((req) {
-      // 1. Status Filter
-      if (selectedStatus.value != 'All') {
+      // 1. Status Filter ('All' and 'Request' show all matching items)
+      if (selectedStatus.value != 'All' && selectedStatus.value != 'Request') {
         final reqStatus = req['status'].toString().toLowerCase();
         if (!reqStatus.contains(selectedStatus.value.toLowerCase())) {
           return false;

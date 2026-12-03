@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../routes/app_routes.dart';
 import '../controllers/student_dashboard_controller.dart';
 
 class StudentAttendanceCard extends GetView<StudentDashboardController> {
@@ -166,15 +167,7 @@ class StudentAttendanceCard extends GetView<StudentDashboardController> {
 
           // Footer link
           InkWell(
-            onTap: () {
-              Get.snackbar(
-                'Attendance History',
-                'Overall attendance: 87% (Meets minimum 75% criteria)',
-                backgroundColor: const Color(0xFFDCFCE7),
-                colorText: const Color(0xFF166534),
-                snackPosition: SnackPosition.TOP,
-              );
-            },
+            onTap: () => Get.toNamed(AppRoutes.studentAttendance),
             child: const Row(
               children: [
                 Text(

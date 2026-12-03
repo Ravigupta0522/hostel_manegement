@@ -36,7 +36,8 @@ class LeaveRequestStatusCard extends GetView<LeaveRequestDetailController> {
                 onTap: controller.copyRequestId,
                 borderRadius: BorderRadius.circular(100),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(100),
@@ -66,9 +67,10 @@ class LeaveRequestStatusCard extends GetView<LeaveRequestDetailController> {
                 ),
               ),
 
-              // Category Pill: MEDICAL LEAVE
+              // Category Pill
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFEFF6FF),
                   borderRadius: BorderRadius.circular(100),
@@ -77,11 +79,20 @@ class LeaveRequestStatusCard extends GetView<LeaveRequestDetailController> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.medical_services_outlined,
-                      size: 13,
-                      color: Color(0xFF0284C7),
-                    ),
+                    Obx(() {
+                      final typeLower =
+                          controller.leaveType.value.toLowerCase();
+                      final icon = typeLower.contains('medical')
+                          ? Icons.medical_services_outlined
+                          : typeLower.contains('home')
+                              ? Icons.home_outlined
+                              : Icons.event_note_outlined;
+                      return Icon(
+                        icon,
+                        size: 13,
+                        color: const Color(0xFF0284C7),
+                      );
+                    }),
                     const SizedBox(width: 5),
                     Obx(
                       () => Text(
@@ -102,70 +113,102 @@ class LeaveRequestStatusCard extends GetView<LeaveRequestDetailController> {
 
           const SizedBox(height: 16),
 
-          // Header Row: Status & Clipboard Clock Icon Box
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'CURRENT REQUEST STATUS',
-                    style: AppTextStyles.labelSmall.copyWith(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textSlate,
-                      letterSpacing: 0.6,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
+          // Header Row: Dynamic Status & Icon Box
+          Obx(() {
+            final isRejected = controller.isRejected || controller.isWithdrawn;
+            final isCompleted = controller.isCompleted;
+
+            final Color dotColor = isRejected
+                ? const Color(0xFFE11D48)
+                : isCompleted
+                    ? const Color(0xFF10B981)
+                    : const Color(0xFFF59E0B);
+            final Color iconBg = isRejected
+                ? const Color(0xFFFFE4E6)
+                : isCompleted
+                    ? const Color(0xFFDCFCE7)
+                    : const Color(0xFFFEF3C7);
+            final Color iconBorder = isRejected
+                ? const Color(0xFFFECDD3)
+                : isCompleted
+                    ? const Color(0xFFBBF7D0)
+                    : const Color(0xFFFDE68A);
+            final Color iconColor = isRejected
+                ? const Color(0xFFE11D48)
+                : isCompleted
+                    ? const Color(0xFF16A34A)
+                    : const Color(0xFFD97706);
+            final IconData statusIcon = isRejected
+                ? Icons.cancel_outlined
+                : isCompleted
+                    ? Icons.task_alt_rounded
+                    : Icons.assignment_late_outlined;
+
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Obx(
-                        () => Text(
-                          controller.requestStatus.value,
-                          style: AppTextStyles.titleMedium.copyWith(
-                            fontSize: 21,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.textDarkNavy,
-                            letterSpacing: -0.3,
-                          ),
+                      Text(
+                        'CURRENT REQUEST STATUS',
+                        style: AppTextStyles.labelSmall.copyWith(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textSlate,
+                          letterSpacing: 0.6,
                         ),
                       ),
-                      const SizedBox(width: 6),
-                      Container(
-                        width: 7,
-                        height: 7,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFFF59E0B),
-                          shape: BoxShape.circle,
-                        ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              controller.requestStatus.value,
+                              style: AppTextStyles.titleMedium.copyWith(
+                                fontSize: 21,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.textDarkNavy,
+                                letterSpacing: -0.3,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Container(
+                            width: 7,
+                            height: 7,
+                            decoration: BoxDecoration(
+                              color: dotColor,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
-
-              // Warm amber clipboard icon box
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFEF3C7),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFFDE68A)),
                 ),
-                child: const Center(
-                  child: Icon(
-                    Icons.assignment_late_outlined,
-                    size: 24,
-                    color: Color(0xFFD97706),
+
+                // Status icon box
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: iconBg,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: iconBorder),
+                  ),
+                  child: Center(
+                    child: Icon(
+                      statusIcon,
+                      size: 24,
+                      color: iconColor,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            );
+          }),
 
           const SizedBox(height: 16),
 
@@ -180,16 +223,15 @@ class LeaveRequestStatusCard extends GetView<LeaveRequestDetailController> {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(7),
+                  padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: const Color(0xFFE0E7FF),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
                   ),
                   child: const Icon(
-                    Icons.calendar_month_outlined,
+                    Icons.calendar_today_rounded,
                     size: 16,
-                    color: Color(0xFF2563EB),
+                    color: Color(0xFF4338CA),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -198,7 +240,7 @@ class LeaveRequestStatusCard extends GetView<LeaveRequestDetailController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Authorized Travel Window',
+                        'Requested Travel Window',
                         style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,
@@ -221,8 +263,8 @@ class LeaveRequestStatusCard extends GetView<LeaveRequestDetailController> {
                 ),
                 Obx(
                   () => Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: const Color(0xFFE0E7FF),
                       borderRadius: BorderRadius.circular(100),
