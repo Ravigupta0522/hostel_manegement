@@ -56,6 +56,18 @@ import '../modules/student/leave_request_detail/views/leave_request_detail_view.
 import '../modules/student/leave_request_detail/bindings/leave_request_detail_binding.dart';
 import '../modules/student/attendance/views/student_attendance_view.dart';
 import '../modules/student/attendance/bindings/student_attendance_binding.dart';
+import '../modules/student/mess/views/student_mess_view.dart';
+import '../modules/student/mess/bindings/student_mess_binding.dart';
+import '../modules/student/today_menu/views/today_menu_view.dart';
+import '../modules/student/today_menu/bindings/today_menu_binding.dart';
+import '../modules/student/mess_feedback/views/mess_feedback_view.dart';
+import '../modules/student/mess_feedback/bindings/mess_feedback_binding.dart';
+import '../modules/student/weekly_mess/views/weekly_mess_view.dart';
+import '../modules/student/weekly_mess/bindings/weekly_mess_binding.dart';
+import '../modules/student/meal_detail/views/meal_detail_view.dart';
+import '../modules/student/meal_detail/bindings/meal_detail_binding.dart';
+import '../modules/student/feedback_history/views/feedback_history_view.dart';
+import '../modules/student/feedback_history/bindings/feedback_history_binding.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -196,6 +208,48 @@ class AppPages {
       name: AppRoutes.studentAttendance,
       page: () => const StudentAttendanceView(),
       binding: StudentAttendanceBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentMess,
+      page: () => const StudentMessView(),
+      binding: StudentMessBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentTodayMenu,
+      page: () => const TodayMenuView(),
+      binding: TodayMenuBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentMessFeedback,
+      page: () => const MessFeedbackView(),
+      binding: MessFeedbackBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentWeeklyMenu,
+      page: () => const WeeklyMessView(),
+      binding: WeeklyMessBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentMealDetail,
+      page: () => const MealDetailView(),
+      binding: MealDetailBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentFeedbackHistory,
+      page: () => const FeedbackHistoryView(),
+      binding: FeedbackHistoryBinding(),
       transition: Transition.rightToLeft,
       transitionDuration: const Duration(milliseconds: 300),
     ),

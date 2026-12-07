@@ -30,6 +30,11 @@ class AppRoutes {
   static const String studentApprovedLeave = '/student/approved-leave';
   static const String studentLeaveRequestDetail = '/student/leave-request-detail';
   static const String studentMess = '/student/mess';
+  static const String studentTodayMenu = '/student/today-menu';
+  static const String studentMessFeedback = '/student/mess-feedback';
+  static const String studentWeeklyMenu = '/student/weekly-menu';
+  static const String studentMealDetail = '/student/meal-detail';
+  static const String studentFeedbackHistory = '/student/feedback-history';
   static const String studentNotices = '/student/notices';
   static const String studentProfile   = '/student/profile';
   static const String studentSettings  = '/student/settings';
