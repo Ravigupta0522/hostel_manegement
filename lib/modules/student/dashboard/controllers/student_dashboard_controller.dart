@@ -101,7 +101,11 @@ class StudentDashboardController extends GetxController {
 
   void setNavIndex(int index) {
     selectedNavIndex.value = index;
-    if (index == 2) {
+    if (index == 1) {
+      Get.toNamed(AppRoutes.studentMess)?.then((_) {
+        selectedNavIndex.value = 0;
+      });
+    } else if (index == 2) {
       showGatePassDialog();
     } else if (index == 3) {
       showHostelRulesDialog();

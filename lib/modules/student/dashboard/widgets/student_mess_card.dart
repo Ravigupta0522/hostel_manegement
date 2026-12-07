@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../routes/app_routes.dart';
 import '../controllers/student_dashboard_controller.dart';
 
 class StudentMessCard extends GetView<StudentDashboardController> {
@@ -164,15 +165,7 @@ class StudentMessCard extends GetView<StudentDashboardController> {
 
           // Footer link
           InkWell(
-            onTap: () {
-              Get.snackbar(
-                'Weekly Mess Menu',
-                'View full Monday-Sunday hostel dining timetable.',
-                backgroundColor: const Color(0xFFEFF6FF),
-                colorText: AppColors.portalNavy,
-                snackPosition: SnackPosition.TOP,
-              );
-            },
+            onTap: () => Get.toNamed(AppRoutes.studentMess),
             child: const Row(
               children: [
                 Text(
