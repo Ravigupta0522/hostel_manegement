@@ -142,7 +142,30 @@ class StudentDashboardTopBar extends GetView<StudentDashboardController>
                               'Mess timing: 8:00 PM - 10:00 PM today.',
                               style: TextStyle(fontSize: 12)),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Get.back();
+                              Get.toNamed(AppRoutes.studentNotices);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.portalNavy,
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: const Text(
+                              'Open Notice Board',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
                       ],
                     ),
                   ),
