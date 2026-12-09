@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../routes/app_routes.dart';
 
 class MessTopBar extends StatelessWidget implements PreferredSizeWidget {
   const MessTopBar({super.key});
@@ -37,17 +38,7 @@ class MessTopBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       actions: [
         IconButton(
-          onPressed: () {
-            Get.snackbar(
-              'Mess Alerts',
-              'Friday Special Lunch starts at 12:30 PM in Central Dining Hall A.',
-              snackPosition: SnackPosition.TOP,
-              backgroundColor: const Color(0xFFEFF6FF),
-              colorText: AppColors.portalNavy,
-              margin: const EdgeInsets.all(16),
-              borderRadius: 12,
-            );
-          },
+          onPressed: () => Get.toNamed(AppRoutes.studentNotifications),
           icon: Stack(
             clipBehavior: Clip.none,
             children: [

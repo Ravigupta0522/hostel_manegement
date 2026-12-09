@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../routes/app_routes.dart';
 
 class LeaveTopBar extends StatelessWidget implements PreferredSizeWidget {
   const LeaveTopBar({super.key});
@@ -74,15 +75,7 @@ class LeaveTopBar extends StatelessWidget implements PreferredSizeWidget {
         Padding(
           padding: const EdgeInsets.only(right: 8),
           child: InkWell(
-            onTap: () {
-              Get.snackbar(
-                'Notifications',
-                'No new outpass alerts.',
-                snackPosition: SnackPosition.TOP,
-                backgroundColor: AppColors.cardLight,
-                colorText: AppColors.primaryBlue,
-              );
-            },
+            onTap: () => Get.toNamed(AppRoutes.studentNotifications),
             borderRadius: BorderRadius.circular(10),
             child: Container(
               width: 38,
