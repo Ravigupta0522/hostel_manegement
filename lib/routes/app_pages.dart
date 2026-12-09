@@ -68,6 +68,10 @@ import '../modules/student/meal_detail/views/meal_detail_view.dart';
 import '../modules/student/meal_detail/bindings/meal_detail_binding.dart';
 import '../modules/student/feedback_history/views/feedback_history_view.dart';
 import '../modules/student/feedback_history/bindings/feedback_history_binding.dart';
+import '../modules/student/notices/views/student_notices_view.dart';
+import '../modules/student/notices/bindings/student_notices_binding.dart';
+import '../modules/student/notice_detail/views/notice_detail_view.dart';
+import '../modules/student/notice_detail/bindings/notice_detail_binding.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -250,6 +254,20 @@ class AppPages {
       name: AppRoutes.studentFeedbackHistory,
       page: () => const FeedbackHistoryView(),
       binding: FeedbackHistoryBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentNotices,
+      page: () => const StudentNoticesView(),
+      binding: StudentNoticesBinding(),
+      transition: Transition.rightToLeft,
+      transitionDuration: const Duration(milliseconds: 300),
+    ),
+    GetPage(
+      name: AppRoutes.studentNoticeDetail,
+      page: () => const NoticeDetailView(),
+      binding: NoticeDetailBinding(),
       transition: Transition.rightToLeft,
       transitionDuration: const Duration(milliseconds: 300),
     ),
