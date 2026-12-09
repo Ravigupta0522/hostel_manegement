@@ -37,6 +37,8 @@ class AppRoutes {
   static const String studentFeedbackHistory = '/student/feedback-history';
   static const String studentNotices = '/student/notices';
   static const String studentNoticeDetail = '/student/notice-detail';
+  static const String studentNotifications = '/student/notifications';
+  static const String studentNotificationDetail = '/student/notification-detail';
   static const String studentProfile   = '/student/profile';
   static const String studentSettings  = '/student/settings';
   static const String studentRules     = '/student/rules';

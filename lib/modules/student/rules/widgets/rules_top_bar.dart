@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../routes/app_routes.dart';
 
 class RulesTopBar extends StatelessWidget implements PreferredSizeWidget {
   const RulesTopBar({super.key});
@@ -68,15 +69,7 @@ class RulesTopBar extends StatelessWidget implements PreferredSizeWidget {
 
               // Notification Bell
               InkWell(
-                onTap: () {
-                  Get.snackbar(
-                    'Hostel Announcements',
-                    'Hall inspection scheduled this Saturday at 11:00 AM.',
-                    backgroundColor: AppColors.softBlue,
-                    colorText: AppColors.portalNavy,
-                    snackPosition: SnackPosition.TOP,
-                  );
-                },
+                onTap: () => Get.toNamed(AppRoutes.studentNotifications),
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
                   width: 38,
